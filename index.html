@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voces digitales - Empoderando a Emprendedores con IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        .transition-transform {
+            transition: transform 0.3s ease-in-out;
+        }
+        .hover\:scale-105:hover {
+            transform: scale(1.05);
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        :root {
+            --primary-color: #1a202c; /* Carbón/Gris muy oscuro */
+            --secondary-color: #ffffff; /* Blanco */
+            --accent-color: #d4af37; /* Dorado/Oro */
+        }
+        .bg-primary { background-color: var(--primary-color); }
+        .text-primary { color: var(--primary-color); }
+        .bg-accent { background-color: var(--accent-color); }
+        .text-accent { color: var(--accent-color); }
+        .border-accent { border-color: var(--accent-color); }
+
+        /* Animación de pulsación y color */
+        .press-animation:active {
+            transform: scale(0.95);
+            filter: brightness(0.9); /* Oscurece el elemento al presionarlo */
+            transition: transform 0.1s ease, filter 0.1s ease;
+        }
+        
+        /* Estilo para el botón de idioma activo */
+        .lang-btn-mobile.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header & Navegación -->
+    <header id="header" class="bg-primary shadow-lg sticky top-0 z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-white" data-lang-key="nav-title">Voces digitales</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#sobre" class="text-white hover:text-accent transition" data-lang-key="nav-about">Sobre Nosotras</a>
+                <a href="#programas" class="text-white hover:text-accent transition" data-lang-key="nav-programs">Programas</a>
+                <a href="#innovacion" class="text-white hover:text-accent transition" data-lang-key="nav-innovation">Innovación</a>
+                <a href="#unete" class="bg-accent text-white py-2 px-4 rounded-md hover:opacity-90 transition press-animation" data-lang-key="nav-join">Únete Ahora</a>
+                <div class="relative ml-4 border-l border-gray-600 pl-4">
+                    <button id="lang-dropdown-toggle" class="text-white text-sm font-semibold hover:text-accent transition flex items-center press-animation">
+                        <span id="current-lang-text" class="font-bold">ES</span>
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="lang-dropdown" class="hidden absolute right-0 mt-2 py-2 w-36 bg-primary rounded-md shadow-xl z-20">
+                        <a href="#" class="lang-option justify-center flex items-center px-4 py-2 text-sm text-white hover:bg-accent press-animation" data-lang="es">Español</a>
+                        <a href="#" class="lang-option justify-center flex items-center px-4 py-2 text-sm text-white hover:bg-accent press-animation" data-lang="en">English</a>
+                        <a href="#" class="lang-option justify-center flex items-center px-4 py-2 text-sm text-white hover:bg-accent press-animation" data-lang="tr">Türkçe</a>
+                        <a href="#" class="lang-option justify-center flex items-center px-4 py-2 text-sm text-white hover:bg-accent press-animation" data-lang="de">Deutsch</a>
+                        <a href="#" class="lang-option justify-center flex items-center px-4 py-2 text-sm text-white hover:bg-accent press-animation" data-lang="it">Italiano</a>
+                        <a href="#" class="lang-option justify-center flex items-center px-4 py-2 text-sm text-white hover:bg-accent press-animation" data-lang="zh">中文</a>
+                        <a href="#" class="lang-option justify-center flex items-center px-4 py-2 text-sm text-white hover:bg-accent press-animation" data-lang="ja">日本語</a>
+                    </div>
+                </div>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-white flex flex-col items-center justify-center press-animation">
+                <span class="text-xs font-medium uppercase tracking-wider" data-lang-key="nav-menu">Menú</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <!-- Menú Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-primary/95">
+            <a href="#sobre" class="mobile-nav-link block text-white text-center py-2 hover:bg-accent" data-lang-key="nav-about-mobile">Sobre Nosotras</a>
+            <a href="#programas" class="mobile-nav-link block text-white text-center py-2 hover:bg-accent" data-lang-key="nav-programs-mobile">Programas</a>
+            <a href="#innovacion" class="mobile-nav-link block text-white text-center py-2 hover:bg-accent" data-lang-key="nav-innovation-mobile">Innovación</a>
+            <a href="#unete" class="mobile-nav-link block text-white text-center py-4 bg-accent font-bold" data-lang-key="nav-join-mobile">Únete Ahora</a>
+            <div class="py-3 border-t border-gray-700 text-center">
+                <h4 class="text-gray-400 text-sm mb-2" data-lang-key="nav-language-mobile">Seleccionar Idioma</h4>
+                <div class="grid grid-cols-2 gap-2 px-4">
+                    <button class="lang-btn-mobile text-white text-sm py-1 hover:bg-accent rounded active press-animation flex items-center justify-center" data-lang-mobile="es">Español</button>
+                    <button class="lang-btn-mobile text-white text-sm py-1 hover:bg-accent rounded press-animation flex items-center justify-center" data-lang-mobile="en">English</button>
+                    <button class="lang-btn-mobile text-white text-sm py-1 hover:bg-accent rounded press-animation flex items-center justify-center" data-lang-mobile="tr">Türkçe</button>
+                    <button class="lang-btn-mobile text-white text-sm py-1 hover:bg-accent rounded press-animation flex items-center justify-center" data-lang-mobile="de">Deutsch</button>
+                    <button class="lang-btn-mobile text-white text-sm py-1 hover:bg-accent rounded press-animation flex items-center justify-center" data-lang-mobile="it">Italiano</button>
+                    <button class="lang-btn-mobile text-white text-sm py-1 hover:bg-accent rounded press-animation flex items-center justify-center" data-lang-mobile="zh">中文</button>
+                    <button class="lang-btn-mobile text-white text-sm py-1 hover:bg-accent rounded press-animation flex items-center justify-center" data-lang-mobile="ja">日本語</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Hero -->
+        <section class="hero-bg h-screen flex items-center justify-center text-white text-center">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-bold text-shadow" data-lang-key="hero-title">Voces digitales</h1>
+                <p class="text-xl md:text-2xl mt-4 text-shadow" data-lang-key="hero-subtitle">Cerrando la brecha digital para que nadie se quede atrás.</p>
+                <a href="#unete" class="mt-8 inline-block bg-accent text-white py-3 px-8 rounded-md text-lg font-semibold hover:opacity-90 transition-transform transform hover:scale-105 press-animation" data-lang-key="hero-cta">Conviértete en Voluntario</a>
+            </div>
+        </section>
+
+        <!-- Sección Sobre Nosotras -->
+        <section id="sobre" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-4xl mx-auto">
+                    <h2 class="text-4xl font-bold text-primary mb-12" data-lang-key="about-section-title">Nuestra Esencia</h2>
+                    <div class="grid md:grid-cols-3 gap-10 text-left">
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary mb-3" data-lang-key="about-history-title">Nuestra Historia</h3>
+                            <p class="text-gray-600" data-lang-key="about-history-p">"Voces digitales" nació de la convicción de que la tecnología debe ser una herramienta de equidad para todos. Somos una organización sin fines de lucro dedicada a eliminar las barreras digitales, conectando a personas de comunidades vulnerables con voluntarios expertos en IA para potenciar sus proyectos y sueños.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary mb-3" data-lang-key="about-mission-title">Misión</h3>
+                            <p class="text-gray-600" data-lang-key="about-mission-p">Empoderar a personas emprendedoras, especialmente aquellas con acceso limitado a oportunidades, a través del conocimiento práctico en Inteligencia Artificial. Conectamos su potencial con una rede de voluntarios expertos que donan su tiempo y talento para democratizar la tecnología.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-primary mb-3" data-lang-key="about-vision-title">Visión</h3>
+                            <p class="text-gray-600" data-lang-key="about-vision-p">Ser la comunidad líder de voluntariado tecnológico en Latinoamérica, creando un ecosistema de apoyo, innovación y crecimiento donde cualquier persona, sin importar su condición, pueda prosperar y liderar en la era digital.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Presentación Fundadora -->
+                <div class="mt-20 max-w-4xl mx-auto grid md:grid-cols-3 gap-8 items-center bg-gray-50 p-8 rounded-lg shadow-md">
+                    <div class="md:col-span-1 flex justify-center">
+                        <div class="w-48 h-48 rounded-full overflow-hidden shadow-lg border-4 border-accent">
+                           <img src="https://raw.githubusercontent.com/MARTHA091/voces-digitales/main/jane.jpg" alt="Retrato de Martha Janely Zermeño Gutiérrez" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 text-center md:text-left">
+                        <h3 class="text-2xl font-bold text-primary" data-lang-key="founder-name">Martha Janely Zermeño Gutiérrez</h3>
+                        <p class="text-accent font-semibold mb-3" data-lang-key="founder-title">Fundadora de Voces digitales</p>
+                        <p class="text-gray-600" data-lang-key="founder-quote">"Creemos en una IA que escucha, enseña y conecta. Una IA que multiplica oportunidades y despierta nuevas posibilidades en cada persona, sin importar su origen o condición. Nuestra misión es levar esa visión a la realidad, construyendo puentes de conocimiento para que cualquier persona, en cualquier lugar, pueda utilizar la tecnología como una herramienta para crecer, innovar y construir un futuro mejor para sí misma y su comunidad."</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Programas y Talleres -->
+        <section id="programas" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <h2 class="text-4xl font-bold text-primary mb-4" data-lang-key="programs-section-title">Nuestros Programas y Talleres</h2>
+                    <p class="text-lg text-gray-600" data-lang-key="programs-section-intro">Ofrecemos oportunidades tanto para voluntarios que desean compartir su conocimiento, como para personas que buscan aprender y crecer con la tecnología.</p>
+                </div>
+
+                <!-- Programas de Voluntariado -->
+                <div class="mb-16">
+                    <h3 class="text-3xl font-bold text-primary text-center mb-8" data-lang-key="programs-volunteer-title">Programas de Voluntariado</h3>
+                     <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8" data-lang-key="programs-volunteer-p">Como voluntario, tu conocimiento es clave. Elige el programa que mejor se adapte a tu experiencia y ayuda a una persona a crecer.</p>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div id="trigger-modal-1" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="program-1-title">1. IA para Estrategia de Negocios</h4>
+                            <p class="text-gray-600" data-lang-key="program-1-p">Ayuda a definir cómo y dónde usar la IA para que un negocio crezca y sea más competitivo.</p>
+                        </div>
+                        <div id="trigger-modal-2" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="program-2-title">2. Automatización Inteligente</h4>
+                            <p class="text-gray-600" data-lang-key="program-2-p">Enseña a usar herramientas de IA para automatizar tareas repetitivas y ahorrar tiempo valioso.</p>
+                        </div>
+                        <div id="trigger-modal-3" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="program-3-title">3. Contenido y Marca con IA</h4>
+                            <p class="text-gray-600" data-lang-key="program-3-p">Asesora sobre cómo crear textos, imágenes y videos para redes sociales y marketing usando IA.</p>
+                        </div>
+                        <div id="trigger-modal-4" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="program-4-title">4. Análisis de Datos Simplificado</h4>
+                            <p class="text-gray-600" data-lang-key="program-4-p">Capacita en el uso de IA para entender datos de ventas y clientes, y tomar mejores decisiones.</p>
+                        </div>
+                        <!-- Talleres (ahora parte de Voluntariado) -->
+                        <div id="trigger-modal-5" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="workshop-1-title">5. IA para la Vida Diaria</h4>
+                            <p class="text-gray-600" data-lang-key="workshop-1-p">Aprende a aplicar la IA en tu día a día de forma sencilla y práctica para organizar tu vida y ser más productivo.</p>
+                        </div>
+                        <div id="trigger-modal-6" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="workshop-2-title">6. Comunicación Digital con Propósito</h4>
+                            <p class="text-gray-600" data-lang-key="workshop-2-p">Mejora tu voz en redes sociales y aprende a conectar con tu audiencia de manera auténtica y efectiva.</p>
+                        </div>
+                        <div id="trigger-modal-7" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="workshop-3-title">7. Creatividad Digital con IA</h4>
+                            <p class="text-gray-600" data-lang-key="workshop-3-p">Descubre herramientas de IA para crear arte, contenido, música o dar vida a tus ideas más innovadoras.</p>
+                        </div>
+                        <div id="trigger-modal-8" class="bg-white p-6 rounded-lg shadow-md text-center transition-transform transform hover:scale-105 cursor-pointer">
+                            <h4 class="text-xl font-bold text-primary mb-2" data-lang-key="workshop-4-title">8. Conectando Generaciones con IA</h4>
+                            <p class="text-gray-600" data-lang-key="workshop-4-p">Un taller especial para adultos mayores. Aprende a usar la tecnología para conectar con tus seres queridos y el mundo digital.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección de Innovación -->
+        <section id="innovacion" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-4xl font-bold text-primary mb-4" data-lang-key="innovation-section-title">Personas Innovando con Tecnología</h2>
+                    <p class="text-lg text-gray-600" data-lang-key="innovation-section-p">Visualiza el impacto. Personas como tú están liderando la transformación digital, creando soluciones y construyendo el futuro.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg shadow-lg" src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2070&auto=format&fit=crop" alt="Mujer liderando una presentación de estrategia.">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg shadow-lg" src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=2070&auto=format&fit=crop" alt="Equipo de mujeres colaborando en una oficina moderna.">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg shadow-lg" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=2070&auto=format&fit=crop" alt="Mujer científica trabajando en un laboratorio tecnológico.">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg shadow-lg" src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=2070&auto=format&fit=crop" alt="Personas trabajando con laptops en un espacio colaborativo.">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg shadow-lg" src="https://images.unsplash.com/photo-1521185496955-15097b20c5fe?q=80&w=1950&auto=format&fit=crop" alt="Mujer programando en una laptop con stickers.">
+                    </div>
+                    <div>
+                        <img class="h-auto max-w-full rounded-lg shadow-lg" src="https://images.unsplash.com/photo-1573497491208-6b1acb260507?q=80&w=2070&auto=format&fit=crop" alt="Mujeres en una reunión de trabajo tecnológica.">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Únete como Voluntario (Formulario) -->
+        <section id="unete" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h2 class="text-4xl font-bold text-primary mb-4" data-lang-key="join-section-title">Conviértete en Agente de Cambio</h2>
+                    <p class="text-gray-600 mb-8" data-lang-key="join-section-p">Tu experiencia es la pieza clave que puede acelerar la carrera de una persona. Únete a nuestra red de voluntarios y genera un impacto medible.</p>
+                </div>
+                <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=2071&auto=format&fit=crop" alt="Equipo de voluntarios trabajando en un proyecto digital" class="w-full h-56 object-cover">
+                    <form id="volunteer-form" class="p-8">
+                        <input type="hidden" id="Fecha" name="Fecha">
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 font-semibold mb-2" data-lang-key="form-name">Nombre Completo</label>
+                            <input type="text" id="name" name="name" class="w-full p-3 border border-gray-300 rounded-md" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 font-semibold mb-2" data-lang-key="form-email">Email</label>
+                            <input type="email" id="email" name="email" class="w-full p-3 border border-gray-300 rounded-md" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="whatsapp" class="block text-gray-700 font-semibold mb-2" data-lang-key="form-whatsapp">WhatsApp (con código de país)</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" class="w-full p-3 border border-gray-300 rounded-md" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="expertise" class="block text-gray-700 font-semibold mb-2" data-lang-key="form-expertise">Área de Expertise</label>
+                            <select id="expertise" name="expertise" class="w-full p-3 border border-gray-300 rounded-md bg-white" required>
+                                <option value="" data-lang-key="form-select-area">Selecciona tu área</option>
+                                <option value="IA para Estrategia de Negocios" data-lang-key="form-option-1">IA para Estrategia de Negocios</option>
+                                <option value="Automatización Inteligente" data-lang-key="form-option-2">Automatización Inteligente</option>
+                                <option value="Contenido Generativo y Marca" data-lang-key="form-option-3">Contenido Generativo y Marca</option>
+                                <option value="Análisis de Datos" data-lang-key="form-option-4">Análisis de Datos</option>
+                                <option value="Otra" data-lang-key="form-option-5">Otra</option>
+                            </select>
+                        </div>
+                        <div class="mb-6">
+                            <label for="motivation" class="block text-gray-700 font-semibold mb-2" data-lang-key="form-motivation">Motivación</label>
+                            <textarea id="motivation" name="motivation" rows="4" class="w-full p-3 border border-gray-300 rounded-md" data-lang-key="form-motivation-placeholder" placeholder="¿Qué te inspira a unirte a Voces digitales?" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-accent text-white py-3 px-6 rounded-md font-semibold hover:opacity-90 transition-transform transform hover:scale-105 press-animation" data-lang-key="form-submit">Enviar Solicitud</button>
+                        <div id="form-status" class="mt-4 text-center"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sección de Video -->
+        <section id="video-impacto" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <h2 class="text-4xl font-bold text-primary mb-4" data-lang-key="video-section-title">Nuestro Impacto en Acción</h2>
+                    <p class="text-lg text-gray-600" data-lang-key="video-section-p">Mira cómo nuestros voluntarios colaboran para transformar ideas en realidades digitales.</p>
+                </div>
+                <div class="max-w-lg mx-auto">
+                    <div class="aspect-w-16 aspect-h-9 rounded-lg shadow-lg overflow-hidden">
+                        <video class="w-full h-full object-cover" controls>
+                            <source src="https://raw.githubusercontent.com/MARTHA091/voces-digitales/main/Dise%C3%B1o%20sin%20t%C3%ADtulo.mp4" type="video/mp4">
+                            <p data-lang-key="video-fallback">Tu navegador no soporta el elemento de video.</p>
+                        </video>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modales de Talleres -->
+        
+        <!-- Modal Taller 1 -->
+        <div id="modal-taller-1" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-1" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-1" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 1: IA para Estrategia de Negocios</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller ejecutivo está diseñado para líderes y tomadores de decisiones. Proporciona el marco metodológico para definir con precisión dónde y cómo implementar la Inteligencia Artificial con el fin de alinearla directamente con los objetivos centrales de la organización.
+                </p>
+                <p class="text-gray-600">
+                    El enfoque no es técnico, sino estratégico. Los participantes aprenderán a identificar oportunidades de alto impacto, optimizar la cadena de valor y desarrollar un roadmap claro que utilice la IA como un motor fundamental para el crecimiento sostenible y la construcción de una ventaja competitiva decisiva en su sector.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Diagnosticar:</span> Identificar los procesos clave (en marketing, operaciones, finanzas, etc.) que tienen el mayor potencial para ser transformados por la IA.</li>
+                    <li><span class="font-semibold">Priorizar:</span> Evaluar y seleccionar las iniciativas de IA basándose en el retorno de inversión (ROI) esperado y su alineación con la estrategia global del negocio.</li>
+                    <li><span class="font-semibold">Diseñar Casos de Uso:</span> Definir proyectos específicos de IA que impulsen directamente el crecimiento de ingresos, mejoren la eficiencia operativa o creen nuevas experiencias para el cliente.</li>
+                    <li><span class="font-semibold">Competir:</span> Analizar cómo la IA está redefiniendo los modelos de negocio y cómo puede utilizarla para diferenciarse y superar a la competencia.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Modal Taller 2 -->
+        <div id="modal-taller-2" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-2" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-2" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 2: Automatización Inteligente</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller práctico se enfoca en la aplicación táctica de herramientas de Inteligencia Artificial para la optimización de procesos y la recuperación de productividad. Está diseñado para equipos y profesionales que buscan eliminar la fricción operativa diaria.
+                </p>
+                <p class="text-gray-600">
+                    Los participantes aprenderán a identificar, evaluar y aplicar soluciones de IA para automatizar tareas repetitivas y de bajo valor (como la entrada de datos, la clasificación de correos, la generación de informes estándar o la gestión de consultas frecuentes). El objetivo es liberar tiempo humano valioso, permitiendo que los equipos se concentren en actividades estratégicas, creativas y de alto impacto que requieren juicio crítico.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Mapear Procesos:</span> Identificar y auditar flujos de trabajo (workflows) para detectar cuellos de botella y tareas manuales repetitivas.</li>
+                    <li><span class="font-semibold">Seleccionar Herramientas:</span> Conocer y comparar las herramientas de IA disponibles (RPA, no-code AI, asistentes inteligentes) adecuadas para diferentes tipos de tareas.</li>
+                    <li><span class="font-semibold">Implementar Soluciones:</span> Aplicar técnicas de automatización para tareas administrativas, de comunicación y análisis de datos de forma inmediata.</li>
+                    <li><span class="font-semibold">Medir el Impacto:</span> Cuantificar el ahorro de tiempo y la reducción de errores, demostrando el ROI directo de la automatización inteligente.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Modal Taller 3 -->
+        <div id="modal-taller-3" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-3" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-3" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 3: Contenido y Marca con IA</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller creativo-estratégico se centra en el uso de la Inteligencia Artificial Generativa (GenAI) para potenciar las estrategias de branding y marketing de contenidos. Está dirigido a equipos de marketing, creadores de contenido y gestores de marca.
+                </p>
+                <p class="text-gray-600">
+                    Los participantes descubrirán cómo utilizar la IA no solo como una herramienta de ejecución, sino como un socio creativo. El taller enseña a generar, refinar y escalar la producción de textos persuasivos (copywriting), recursos visuales de alto impacto y borradores de video para campañas en redes sociales, blogs y otros canales digitales. El énfasis está en mantener una voz de marca coherente y acelerar drásticamente el ciclo de producción de contenido.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Generar Contenido:</span> Crear textos (anuncios, publicaciones para redes sociales, artículos de blog) e imágenes optimizados para diferentes audiencias y plataformas.</li>
+                    <li><span class="font-semibold">Definir la Voz de Marca:</span> Utilizar la IA para establecer y mantener un tono y estilo de comunicación consistentes en todo el contenido.</li>
+                    <li><span class="font-semibold">Producir Recursos Visuales:</span> Diseñar y generar conceptos visuales, storyboards para videos y gráficos para campañas de marketing.</li>
+                    <li><span class="font-semibold">Escalar la Estrategia:</span> Multiplicar la capacidad de producción de contenido, permitiendo una mayor personalización y frecuencia de publicación sin agotar al equipo.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Modal Taller 4 -->
+        <div id="modal-taller-4" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-4" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-4" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 4: Análisis de Datos Simplificado</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller está diseñado para democratizar el análisis de datos dentro de la organización. Está dirigido a gerentes, equipos de ventas y marketing que necesitan tomar decisiones estratégicas sin ser expertos en ciencia de datos.
+                </p>
+                <p class="text-gray-600">
+                    Los participantes aprenderán a utilizar herramientas de IA intuitivas para transformar conjuntos de datos complejos (ventas, comportamiento del cliente, operaciones) en insights claros y accionables. El enfoque se centra en "hacer las preguntas correctas" a los datos, permitiendo a la IA identificar patrones ocultos, tendencias de mercado y perfiles de clientes que de otra manera pasarían desapercibidos, facilitando así una toma de decisiones más rápida y fundamentada.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Interpretar Datos:</span> Convertir hojas de cálculo y bases de datos en resúmenes visuales e informes comprensibles.</li>
+                    <li><span class="font-semibold">Conocer al Cliente:</span> Analizar patrones de compra, feedback y comportamiento del cliente para identificar oportunidades de upselling y mejora de servicio.</li>
+                    <li><span class="font-semibold">Identificar Tendencias:</span> Utilizar la IA para detectar tendencias de ventas emergentes y anticipar la demanda del mercado.</li>
+                    <li><span class="font-semibold">Decidir con Evidencia:</span> Basar las decisiones comerciales, de marketing y de producto en análisis predictivos y descriptivos generados por IA.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Modal Taller 5 -->
+        <div id="modal-taller-5" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-5" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-5" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 5: IA para la Vida Diaria</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller está enfocado 100% en la productividad personal y la organización del día a día. Está diseñado para cualquier persona que busque optimizar su rutina, reducir la carga mental y aprovechar al máximo su tiempo utilizando herramientas de IA de manera práctica y sencilla.
+                </p>
+                <p class="text-gray-600">
+                    Los participantes aprenderán a integrar la Inteligencia Artificial como un asistente personal inteligente. El taller cubre aplicaciones directas para gestionar agendas, planificar tareas, automatizar recordatorios, resumir información (artículos, correos, videos) y simplificar la toma de decisiones cotidianas, transformando la manera en que organizan su vida personal y profesional.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Gestionar Tareas:</span> Usar la IA para capturar, priorizar y organizar listas de pendientes de forma inteligente.</li>
+                    <li><span class="font-semibold">Planificar y Organizar:</span> Automatizar la planificación de agendas, viajes, menús semanales o rutinas de estudio.</li>
+                    <li><span class="font-semibold">Consumir Información:</span> Aplicar la IA para resumir correos largos, artículos extensos o conferencias, aprendiendo más en menos tiempo.</li>
+                    <li><span class="font-semibold">Reducir la Carga Mental:</span> Delegar tareas de recordatorio, seguimiento y organización a la IA para liberar enfoque y mejorar el bienestar.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Modal Taller 6 -->
+        <div id="modal-taller-6" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-6" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-6" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 6: Comunicación Digital con Propósito</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller se enfoca en el componente humano de la comunicación en la era digital. Está diseñado para profesionales, emprendedores y marcas personales que buscan ir más allá de las métricas de vanidad para construir una comunidad leal y comprometida.
+                </p>
+                <p class="text-gray-600">
+                    Los participantes aprenderán a definir y proyectar una voz de marca auténtica en redes sociales y otros canales digitales. El taller proporciona estrategias para escuchar activamente a la audiencia, generar conversaciones significativas y crear contenido que resuene a un nivel más profundo, transformando seguidores pasivos en embajadores de la marca.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Definir su Voz:</span> Articular una personalidad de marca (arquetipos, tono y estilo) que sea única, coherente y auténtica.</li>
+                    <li><span class="font-semibold">Escuchar Activamente:</span> Utilizar herramientas y técnicas para entender las necesidades reales, dolores y deseos de su audiencia (social listening).</li>
+                    <li><span class="font-semibold">Crear Conexión:</span> Desarrollar habilidades de storytelling y redacción (copywriting) que generen empatía y confianza.</li>
+                    <li><span class="font-semibold">Fomentar la Comunidad:</span> Implementar estrategias de interacción (engagement) que promuevan el diálogo bidireccional y la lealtad, en lugar de solo la difusión de mensajes.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Modal Taller 7 -->
+        <div id="modal-taller-7" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-7" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-7" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 7: Creatividad Digital con IA</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller es una exploración práctica del potencial de la Inteligencia Artificial Generativa (GenAI) como herramienta de expresión creativa. Está diseñado para artistas, diseñadores, músicos, creadores de contenido y cualquier persona interesada en expandir sus capacidades creativas más allá de los métodos tradicionales.
+                </p>
+                <p class="text-gray-600">
+                    Los participantes experimentarán de primera mano con un conjunto diverso de herramientas de IA para conceptualizar, prototipar y producir obras originales. El taller cubre la generación de arte visual, la composición musical, la escritura creativa y el diseño innovador. El objetivo es desmitificar la IA como socio creativo y enseñar a los participantes cómo utilizarla para dar vida a sus ideas más abstractas e innovadoras.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Explorar Herramientas Creativas:</span> Conocer y utilizar plataformas de IA líderes para la generación de imágenes, música y texto.</li>
+                    <li><span class="font-semibold">Generar Arte Visual:</span> Crear arte digital, ilustraciones y concept art a partir de descripciones textuales (prompts).</li>
+                    <li><span class="font-semibold">Componer con IA:</span> Experimentar con la generación de melodías, armonías y paisajes sonoros para proyectos audiovisuales o musicales.</li>
+                    <li><span class="font-semibold">Prototipar Ideas:</span> Usar la IA para visualizar rápidamente conceptos innovadores, acelerando el proceso creativo desde la idea hasta la ejecución.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Modal Taller 8 -->
+        <div id="modal-taller-8" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300">
+            <!-- Backdrop -->
+            <div id="modal-backdrop-8" class="absolute inset-0 bg-black/70"></div>
+            
+            <!-- Content Box -->
+            <div class="relative bg-white rounded-lg shadow-xl max-w-2xl w-full mx-auto p-8 z-10 overflow-y-auto" style="max-height: 90vh;">
+                <!-- Close Button -->
+                <button id="modal-close-8" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 press-animation">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                
+                <h3 class="text-2xl font-bold text-primary mb-4">Taller 8: Conectando Generaciones con IA</h3>
+                
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Descripción Profesional:</h4>
+                <p class="text-gray-600 mb-4">
+                    Este taller aborda uno de los desafíos sociales más relevantes de la era digital: la brecha de adopción tecnológica entre distintas generaciones. Está diseñado para actuar como un catalizador de inclusión, utilizando la Inteligencia Artificial como una herramienta para simplificar la tecnología y fomentar el entendimiento mutuo.
+                </p>
+                <p class="text-gray-600">
+                    Los participantes explorarán cómo la IA puede hacer que la tecnología sea más accesible e intuitiva para los "inmigrantes digitales" o adultos mayores (ej. mediante comandos de voz o asistentes predictivos). Al mismo tiempo, se enfoca en crear un lenguaje común y proyectos colaborativos donde la fluidez digital de las generaciones más jóvenes y la experiencia de las mayores se unan, demostrando que la IA puede ser un poderoso puente para la conexión y el aprendizaje intergeneracional.
+                </p>
+
+                <h4 class="text-lg font-semibold text-primary mt-6 mb-2">Beneficios Clave (El participante aprenderá a):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-600">
+                    <li><span class="font-semibold">Desmitificar la IA:</span> Eliminar la intimidación tecnológica y presentar la IA como una herramienta accesible para personas de todas las edades.</li>
+                    <li><span class="font-semibold">Fomentar la Empatía Digital:</span> Entender los diferentes enfoques y barreras que cada generación tiene frente a la tecnología.</li>
+                    <li><span class="font-semibold">Aplicar la IA para la Accesibilidad:</span> Identificar herramientas de IA que pueden simplificar tareas digitales, aumentando la independencia de los adultos mayores.</li>
+                    <li><span class="font-semibold">Crear Proyectos Intergeneracionales:</span> Diseñar actividades o proyectos donde jóvenes y adultos colaboren utilizando la IA como facilitador.</li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Pie de Página -->
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-2xl font-bold" data-lang-key="footer-title">Voces digitales</h3>
+            <p class="mt-2 mb-4" data-lang-key="footer-subtitle">Conectando talento, transformando futuros.</p>
+            <div class="flex justify-center space-x-6">
+                <a href="https://www.instagram.com/jan_zermeno/" target="_blank" class="hover:opacity-80 transition press-animation">
+                    <svg class="w-8 h-8" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                        <defs>
+                            <linearGradient id="instagram-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#f09433; stop-opacity:1" />
+                                <stop offset="25%" style="stop-color:#e6683c; stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#dc2743; stop-opacity:1" />
+                                <stop offset="75%" style="stop-color:#cc2366; stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#bc1888; stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <path fill="url(#instagram-gradient)" d="M16 2.88c4.27 0 4.78.02 6.47.09 1.56.07 2.4.36 2.97.58.74.29 1.25.64 1.8 1.2s.9 1.06 1.2 1.8c.22.57.51 1.41.58 2.97.07 1.69.09 2.2.09 6.47s-.02 4.78-.09 6.47c-.07 1.56-.36 2.4-.58 2.97-.29.74-.64 1.25-1.2 1.8s-1.06.9-1.8 1.2c-.57.22-1.41.51-2.97.58-1.69.07-2.2.09-6.47.09s-4.78-.02-6.47-.09c-1.56-.07-2.4-.36-2.97-.58-.74-.29-1.25-.64-1.8-1.2s-.9-1.06-1.2-1.8c-.22-.57-.51-1.41-.58-2.97-.07-1.69-.09-2.2-.09-6.47s.02-4.78.09-6.47c.07-1.56.36-2.4.58-2.97.29.74.64-1.25 1.2-1.8s1.06-.9 1.8-1.2c.57-.22 1.41-.51 2.97-.58C11.22 2.9 11.73 2.88 16 2.88zm0 2.16c-4.18 0-4.66.02-6.3.09-1.48.07-2.24.34-2.68.52-.58.23-.97.5-1.37.9s-.67.79-.9 1.37c-.18.44-.45 1.2-.52 2.68-.07 1.64-.09 2.12-.09 6.3s.02 4.66.09 6.3c.07 1.48.34 2.24.52 2.68.23.58.5 1 .9 1.37s.79.67 1.37.9c.44.18 1.2.45 2.68.52 1.64.07 2.12.09 6.3.09s4.66-.02 6.3-.09c1.48-.07 2.24-.34-2.68-.52.58-.23.97.5 1.37-.9s.67-.79.9-1.37c.18-.44.45-1.2.52-2.68.07-1.64.09-2.12.09-6.3s-.02-4.66-.09-6.3c-.07-1.48-.34-2.24-.52-2.68-.23-.58-.5-.97-.9-1.37s-.79-.67-1.37-.9c-.44-.18-1.2-.45-2.68-.52-1.64-.07-2.12-.09-6.3-.09zm0 4.5c-3.59 0-6.48 2.89-6.48 6.48s2.89 6.48 6.48 6.48 6.48-2.89 6.48-6.48-2.89-6.48-6.48-6.48zm0 10.8c-2.39 0-4.32-1.93-4.32-4.32s1.93-4.32 4.32-4.32 4.32 1.93 4.32 4.32-1.93 4.32-4.32 4.32zm6.3-11.88c-1.19 0-2.16.97-2.16 2.16s.97 2.16 2.16 2.16 2.16-.97 2.16-2.16-.97-2.16-2.16-2.16z"/>
+                    </svg>
+                </a>
+                <a href="mailto:zermejane@outlook.com" class="hover:opacity-80 transition press-animation">
+                     <svg class="w-8 h-8" fill="#4285F4" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg>
+                </a>
+            </div>
+            <p class="mt-6 text-sm text-gray-400" data-lang-key="footer-copyright">&copy; 2024 Voces digitales. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/525579040986?text=Hola,%20quisiera%20más%20información%20sobre%20Voces%20digitales." target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-transform transform hover:scale-110 z-40 press-animation">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10.526 2.486A7.5 7.5 0 002.5 9.8c0 1.42.396 2.748 1.09 3.896L2.5 17.5l3.96-1.12c1.11.603 2.37.93 3.69.93a7.5 7.5 0 007.488-7.275 7.5 7.5 0 00-7.112-7.55zM10.65 16.01c-1.15 0-2.24-.29-3.2-.82l-.23-.13-2.38.67.68-2.32-.15-.24a6.01 6.01 0 01-.89-3.32c0-3.32 2.7-6.02 6.02-6.02s6.02 2.7 6.02 6.02c0 3.32-2.7 6.02-6.02 6.02zm3.32-4.5c-.18-.1-.92-.45-1.06-.5-.14-.05-.25-.07-.35.07-.1.14-.4.45-.48.55-.08.1-.17.11-.3.07-.14-.04-1.02-.38-1.95-1.2-.72-.64-1.2-1.44-1.34-1.68-.14-.24-.01-.37.09-.48.09-.09.2-.24.3-.35.1-.12.14-.2.2-.35.07-.14.03-.28-.01-.37-.05-.1-.45-1.08-.62-1.48-.16-.39-.33-.34-.45-.34h-.25c-.12 0-.3.05-.45.24-.15.19-.58.56-.58 1.38 0 .82.6 1.6.68 1.72.08.12 1.17 1.78 2.83 2.5.38.16.68.26.91.33.4.13.75.11.96.07.26-.05.8-.33.92-.64.12-.31.12-.58.08-.64-.04-.07-.15-.11-.33-.2z" />
+        </svg>
+    </a>
+    
+    <!-- Chatbot -->
+    <div id="chatbot-container" class="fixed bottom-6 left-6 z-40">
+        <button id="chatbot-toggle" class="bg-primary text-white w-16 h-16 rounded-full shadow-lg flex items-center justify-center press-animation">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+        </button>
+        <div id="chatbot-window" class="hidden absolute bottom-20 left-0 w-80 h-96 bg-white rounded-lg shadow-xl flex flex-col">
+            <div class="bg-primary text-white p-3 rounded-t-lg flex justify-between items-center">
+                <h3 class="font-semibold" data-lang-key="chatbot-title">Asistente Sofía</h3>
+                <button id="chatbot-close-button" class="text-white hover:text-gray-300 press-animation">
+                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-3 overflow-y-auto">
+                <div class="mb-2 text-sm p-2 bg-gray-200 rounded-lg self-start" data-lang-key="chatbot-greeting">Hola, soy Sofía. ¿Cómo puedo ayudarte hoy?</div>
+            </div>
+            <div class="p-2 border-t">
+                <input type="text" id="chat-input" data-lang-key="chatbot-placeholder" placeholder="Escribe tu mensaje..." class="w-full p-2 border rounded-md">
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Lógica para el menú móvil
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Lógica para cerrar el menú móvil al hacer clic en un enlace
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Lógica para el formulario de voluntariado
+        const volunteerForm = document.getElementById('volunteer-form');
+        const formStatus = document.getElementById('form-status');
+
+        volunteerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Añadir la fecha de registro automáticamente antes de enviar
+            document.getElementById('Fecha').value = new Date().toLocaleString('es-MX', { timeZone: 'America/Mexico_City' });
+
+            const currentLang = document.documentElement.lang || 'es';
+            const statusMessages = {
+                sending: { es: 'Enviando...', en: 'Sending...', tr: 'Gönderiliyor...', de: 'Senden...', it: 'Invio...', zh: '发送中...', ja: '送信中...' },
+                success: { es: '¡Gracias! Hemos recibido tu solicitud. Pronto nos pondremos en contacto.', en: 'Thank you! We have received your application. We will contact you soon.', tr: 'Teşekkürler! Başvurunuzu aldık. Yakında sizinle iletişime geçeceğiz.', de: 'Vielen Dank! Wir haben Ihre Bewerbung erhalten. Wir werden uns bald bei Ihnen melden.', it: 'Grazie! Abbiamo ricevuto la tua candidatura. Ti contatteremo presto.', zh: '谢谢！我们已收到您的申请。我们会尽快与您联系。', ja: 'ありがとうございます！申請を受け付けました。近日中にご連絡いたします。' },
+                error: { es: 'Hubo un error al enviar tu solicitud. Por favor, inténtalo de nuevo.', en: 'There was an error sending your application. Please try again.', tr: 'Başvurunuzu gönderirken bir hata oluştu. Lütfen tekrar deneyin.', de: 'Beim Senden Ihrer Bewerbung ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut.', it: 'Si è verificato un errore durante l\'invio della candidatura. Per favore, riprova.', zh: '发送您的申请时出错。请再试一次。', ja: '申請の送信中にエラーが発生しました。もう一度お試しください。' }
+            };
+            
+            formStatus.textContent = statusMessages.sending[currentLang];
+            formStatus.className = 'mt-4 text-center text-blue-600';
+
+            const webhookUrl = 'https://hook.us2.make.com/47quqqwialv3crjanlwz3av5xz440y9o';
+
+            const formData = new FormData(volunteerForm);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                if (response.ok) {
+                    formStatus.textContent = statusMessages.success[currentLang];
+                    formStatus.className = 'mt-4 text-center text-green-600';
+                    volunteerForm.reset();
+                } else {
+                    throw new Error('La respuesta del servidor no fue OK.');
+                }
+            } catch (error) {
+                console.error('Error al enviar el formulario:', error);
+                formStatus.textContent = statusMessages.error[currentLang];
+                 formStatus.className = 'mt-4 text-center text-red-600';
+            }
+        });
+
+        // Lógica para el Modal Taller 1
+        const triggerModal1 = document.getElementById('trigger-modal-1');
+        const modalTaller1 = document.getElementById('modal-taller-1');
+        const closeModal1 = document.getElementById('modal-close-1');
+        const backdropModal1 = document.getElementById('modal-backdrop-1');
+
+        if (triggerModal1) {
+            triggerModal1.addEventListener('click', () => {
+                modalTaller1.classList.remove('hidden');
+            });
+        }
+        if (closeModal1) {
+            closeModal1.addEventListener('click', () => {
+                modalTaller1.classList.add('hidden');
+            });
+        }
+        if (backdropModal1) {
+            backdropModal1.addEventListener('click', () => {
+                modalTaller1.classList.add('hidden');
+            });
+        }
+
+        // Lógica para el Modal Taller 2
+        const triggerModal2 = document.getElementById('trigger-modal-2');
+        const modalTaller2 = document.getElementById('modal-taller-2');
+        const closeModal2 = document.getElementById('modal-close-2');
+        const backdropModal2 = document.getElementById('modal-backdrop-2');
+
+        if (triggerModal2) {
+            triggerModal2.addEventListener('click', () => {
+                modalTaller2.classList.remove('hidden');
+            });
+        }
+        if (closeModal2) {
+            closeModal2.addEventListener('click', () => {
+                modalTaller2.classList.add('hidden');
+            });
+        }
+        if (backdropModal2) {
+            backdropModal2.addEventListener('click', () => {
+                modalTaller2.classList.add('hidden');
+            });
+        }
+
+        // Lógica para el Modal Taller 3
+        const triggerModal3 = document.getElementById('trigger-modal-3');
+        const modalTaller3 = document.getElementById('modal-taller-3');
+        const closeModal3 = document.getElementById('modal-close-3');
+        const backdropModal3 = document.getElementById('modal-backdrop-3');
+
+        if (triggerModal3) {
+            triggerModal3.addEventListener('click', () => {
+                modalTaller3.classList.remove('hidden');
+            });
+        }
+        if (closeModal3) {
+            closeModal3.addEventListener('click', () => {
+                modalTaller3.classList.add('hidden');
+            });
+        }
+        if (backdropModal3) {
+            backdropModal3.addEventListener('click', () => {
+                modalTaller3.classList.add('hidden');
+            });
+        }
+
+        // Lógica para el Modal Taller 4
+        const triggerModal4 = document.getElementById('trigger-modal-4');
+        const modalTaller4 = document.getElementById('modal-taller-4');
+        const closeModal4 = document.getElementById('modal-close-4');
+        const backdropModal4 = document.getElementById('modal-backdrop-4');
+
+        if (triggerModal4) {
+            triggerModal4.addEventListener('click', () => {
+                modalTaller4.classList.remove('hidden');
+            });
+        }
+        if (closeModal4) {
+            closeModal4.addEventListener('click', () => {
+                modalTaller4.classList.add('hidden');
+            });
+        }
+        if (backdropModal4) {
+            backdropModal4.addEventListener('click', () => {
+                modalTaller4.classList.add('hidden');
+            });
+        }
+
+        // Lógica para el Modal Taller 5
+        const triggerModal5 = document.getElementById('trigger-modal-5');
+        const modalTaller5 = document.getElementById('modal-taller-5');
+        const closeModal5 = document.getElementById('modal-close-5');
+        const backdropModal5 = document.getElementById('modal-backdrop-5');
+
+        if (triggerModal5) {
+            triggerModal5.addEventListener('click', () => {
+                modalTaller5.classList.remove('hidden');
+            });
+        }
+        if (closeModal5) {
+            closeModal5.addEventListener('click', () => {
+                modalTaller5.classList.add('hidden');
+            });
+        }
+        if (backdropModal5) {
+            backdropModal5.addEventListener('click', () => {
+                modalTaller5.classList.add('hidden');
+            });
+        }
+
+        // Lógica para el Modal Taller 6
+        const triggerModal6 = document.getElementById('trigger-modal-6');
+        const modalTaller6 = document.getElementById('modal-taller-6');
+        const closeModal6 = document.getElementById('modal-close-6');
+        const backdropModal6 = document.getElementById('modal-backdrop-6');
+
+        if (triggerModal6) {
+            triggerModal6.addEventListener('click', () => {
+                modalTaller6.classList.remove('hidden');
+            });
+        }
+        if (closeModal6) {
+            closeModal6.addEventListener('click', () => {
+                modalTaller6.classList.add('hidden');
+            });
+        }
+        if (backdropModal6) {
+            backdropModal6.addEventListener('click', () => {
+                modalTaller6.classList.add('hidden');
+            });
+        }
+
+        // Lógica para el Modal Taller 7
+        const triggerModal7 = document.getElementById('trigger-modal-7');
+        const modalTaller7 = document.getElementById('modal-taller-7');
+        const closeModal7 = document.getElementById('modal-close-7');
+        const backdropModal7 = document.getElementById('modal-backdrop-7');
+
+        if (triggerModal7) {
+            triggerModal7.addEventListener('click', () => {
+                modalTaller7.classList.remove('hidden');
+            });
+        }
+        if (closeModal7) {
+            closeModal7.addEventListener('click', () => {
+                modalTaller7.classList.add('hidden');
+            });
+        }
+        if (backdropModal7) {
+            backdropModal7.addEventListener('click', () => {
+                modalTaller7.classList.add('hidden');
+            });
+        }
+
+        // Lógica para el Modal Taller 8
+        const triggerModal8 = document.getElementById('trigger-modal-8');
+        const modalTaller8 = document.getElementById('modal-taller-8');
+        const closeModal8 = document.getElementById('modal-close-8');
+        const backdropModal8 = document.getElementById('modal-backdrop-8');
+
+        if (triggerModal8) {
+            triggerModal8.addEventListener('click', () => {
+                modalTaller8.classList.remove('hidden');
+            });
+        }
+        if (closeModal8) {
+            closeModal8.addEventListener('click', () => {
+                modalTaller8.classList.add('hidden');
+            });
+        }
+        if (backdropModal8) {
+            backdropModal8.addEventListener('click', () => {
+                modalTaller8.classList.add('hidden');
+            });
+        }
+
+        // Lógica del Chatbot
+        const chatbotToggle = document.getElementById('chatbot-toggle');
+        const chatbotWindow = document.getElementById('chatbot-window');
+        const chatInput = document.getElementById('chat-input');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatbotCloseButton = document.getElementById('chatbot-close-button');
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('hidden');
+        });
+
+        chatbotCloseButton.addEventListener('click', () => {
+            chatbotWindow.classList.add('hidden');
+        });
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && chatInput.value.trim() !== '') {
+                const userMessage = chatInput.value.trim();
+                appendMessage(userMessage, 'user');
+                chatInput.value = '';
+                getBotResponse(userMessage);
+            }
+        });
+
+        function appendMessage(message, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.innerHTML = message.replace(/\n/g, '<br>'); // Reemplaza \n con <br> para saltos de línea
+            if (sender === 'user') {
+                messageDiv.className = 'mb-2 text-sm p-2 bg-blue-500 text-white rounded-lg self-end text-right';
+            } else {
+                messageDiv.className = 'mb-2 text-sm p-2 bg-gray-200 rounded-lg self-start';
+            }
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function getBotResponse(userMessage) {
+            const lowerCaseMessage = userMessage.toLowerCase();
+            let botReply = "Lo siento, no entiendo esa pregunta. ¿Podrías reformularla? Puedo darte información sobre los programas de voluntariado o cómo unirte.";
+
+            if (lowerCaseMessage.includes('hola') || lowerCaseMessage.includes('saludos')) {
+                botReply = "¡Hola! Soy Sofía, tu asistente virtual. ¿En qué puedo ayudarte hoy?";
+            } else if (lowerCaseMessage.includes('programa') || lowerCaseMessage.includes('taller')) {
+                botReply = "¡Claro! Tenemos 8 programas:\n1. IA para Estrategia de Negocios: Ayuda a definir cómo usar la IA para crecer.\n2. Automatización Inteligente: Enseña a automatizar tareas repetitivas.\n3. Contenido y Marca con IA: Asesora sobre cómo crear contenido para redes sociales.\n4. Análisis de Datos Simplificado: Capacita en el uso de IA para entender datos.\n5. IA para la Vida Diaria: Aprende a aplicar la IA en tu día a día.\n6. Comunicación Digital: Mejora tu voz en redes sociales.\n7. Creatividad Digital con IA: Descubre herramientas para crear arte y contenido.\n8. Conectando Generaciones con IA: Un taller especial para adultos mayores.\n¿Te gustaría saber más detalles sobre alguno?";
+            } else if (lowerCaseMessage.includes('unirme') || lowerCaseMessage.includes('inscribirme') || lowerCaseMessage.includes('voluntario')) {
+                botReply = "¡Nos encanta tu interés en unirte al movimiento!\n\n<b>Nuestra Misión:</b>\nEn \"Voces Digitales\", creemos en el poder de la IA para empoderar a emprendedoras, brindándoles el conocimiento para crecer.\n\n<b>¿Por qué ser voluntario?</b>\nTu experiencia puede ser el catalizador que una emprendedora necesita. Al unirte, estarás invirtiendo directamente en el éxito de mujeres líderes.\n\n<b>¿A quién buscamos?</b>\nBuscamos profesionales apasionados por la tecnología y la enseñanza, con experiencia en:\n• Inteligencia Artificial\n• Estrategia de Negocios\n• Marketing Digital y Contenido\n• Desarrollo Web o E-commerce\n• Mentoría y Coaching\n\n<b>Tu Papel como Voluntario:</b>\nPodrías ser Mentor/a, Facilitador/a de Taller, Ofrecer Soporte o Crear Recursos.\n\n<b>¿Lista/o para ser una \"Voz Digital\"?</b>\nPuedes inscribirte en el formulario de la sección \"Conviértete en Agente de Cambio\".";
+            } else if (lowerCaseMessage.includes('gracias')) {
+                botReply = "¡De nada! Estoy aquí para ayudarte en lo que necesites.";
+            }
+
+            setTimeout(() => {
+                appendMessage(botReply, 'bot');
+            }, 1000);
+        }
+
+        // Lógica de Traducción
+        const translations = {
+            'nav-menu': { es: 'Menú', en: 'Menu', tr: 'Menü', de: 'Menü', it: 'Menu', zh: '菜单', ja: 'メニュー' },
+            'nav-title': { es: 'Voces digitales', en: 'Digital Voices', tr: 'Dijital Sesler', de: 'Digitale Stimmen', it: 'Voci Digitali', zh: '数字之声', ja: 'デジタルボイス' },
+            'nav-about': { es: 'Sobre Nosotras', en: 'About Us', tr: 'Hakkımızda', de: 'Über uns', it: 'Chi siamo', zh: '关于我们', ja: '私たちについて' },
+            'nav-programs': { es: 'Programas', en: 'Programs', tr: 'Programlar', de: 'Programme', it: 'Programmi', zh: '项目', ja: 'プログラム' },
+            'nav-innovation': { es: 'Innovación', en: 'Innovation', tr: 'İnovasyon', de: 'Innovation', it: 'Innovazione', zh: '创新', ja: 'イノベーション' },
+            'nav-join': { es: 'Únete Ahora', en: 'Join Now', tr: 'Şimdi Katıl', de: 'Jetzt beitreten', it: 'Unisciti ora', zh: '立即加入', ja: '今すぐ参加' },
+            'nav-about-mobile': { es: 'Sobre Nosotras', en: 'About Us', tr: 'Hakkımızda', de: 'Über uns', it: 'Chi siamo', zh: '关于我们', ja: '私たちについて' },
+            'nav-programs-mobile': { es: 'Programas', en: 'Programs', tr: 'Programlar', de: 'Programme', it: 'Programmi', zh: '项目', ja: 'プログラム' },
+            'nav-innovation-mobile': { es: 'Innovación', en: 'Innovation', tr: 'İnovasyon', de: 'Innovation', it: 'Innovazione', zh: '创新', ja: 'イノベーション' },
+            'nav-join-mobile': { es: 'Únete Ahora', en: 'Join Now', tr: 'Şimdi Katıl', de: 'Jetzt beitreten', it: 'Unisciti ora', zh: '立即加入', ja: '今すぐ参加' },
+            'nav-language-mobile': { es: 'Seleccionar Idioma', en: 'Select Language', tr: 'Dil Seçin', de: 'Sprache auswählen', it: 'Seleziona Lingua', zh: '选择语言', ja: '言語を選択' },
+            'hero-title': { es: 'Voces digitales', en: 'Digital Voices', tr: 'Dijital Sesler', de: 'Digitale Stimmen', it: 'Voci Digitali', zh: '数字之声', ja: 'デジタルボイス' },
+            'hero-subtitle': { 
+                es: 'Cerrando la brecha digital para que nadie se quede atrás.', 
+                en: 'Closing the digital divide so no one is left behind.', 
+                tr: 'Kimsenin geride kalmaması için dijital uçurumu kapatıyoruz.', 
+                de: 'Die digitale Kluft schließen, damit niemand zurückbleibt.', 
+                it: 'Colmare il divario digitale perché nessuno resti indietro.', 
+                zh: '弥合数字鸿沟，不让任何人掉队。', 
+                ja: '誰も置き去りにしないために、デジタルデバイドを解消する。' 
+            },
+            'hero-cta': { es: 'Conviértete en Voluntario', en: 'Become a Volunteer', tr: 'Gönüllü Ol', de: 'Werde Freiwillige(r)', it: 'Diventa Volontario', zh: '成为志愿者', ja: 'ボランティアになる' },
+            'about-section-title': { es: 'Nuestra Esencia', en: 'Our Essence', tr: 'Bizim Özümüz', de: 'Unsere Essenz', it: 'La nostra essenza', zh: '我们的精髓', ja: '私たちの本質' },
+            'about-history-title': { es: 'Nuestra Historia', en: 'Our Story', tr: 'Hikayemiz', de: 'Unsere Geschichte', it: 'La nostra storia', zh: '我们的故事', ja: '私たちの物語' },
+            'about-history-p': { 
+                es: '"Voces digitales" nació de la convicción de que la tecnología debe ser una herramienta de equidad para todos. Somos una organización sin fines de lucro dedicada a eliminar las barreras digitales, conectando a personas de comunidades vulnerables con voluntarios expertos en IA para potenciar sus proyectos y sueños.', 
+                en: '"Digital Voices" was born from the conviction that technology should be a tool for equity for all. We are a non-profit organization dedicated to eliminating digital barriers, connecting people from vulnerable communities with expert AI volunteers to boost their projects and dreams.', 
+                tr: '"Dijital Sesler", teknolojinin herkes için bir eşitlik aracı olması gerektiği inancıyla doğdu. Savunmasız topluluklardan insanları projelerini ve hayallerini güçlendirmek için uzman yapay zeka gönüllüleriyle buluşturarak dijital engelleri kaldırmaya adanmış kar amacı gütmeyen bir kuruluşuz.', 
+                de: '"Digitale Stimmen" wurde aus der Überzeugung geboren, dass Technologie ein Werkzeug für Gerechtigkeit für alle sein sollte. Wir sind eine gemeinnützige Organisation, die sich dem Abbau digitaler Barrieren widmet und Menschen aus schutzbedürftigen Gemeinschaften mit erfahrenen KI-Freiwilligen verbindet, um ihre Projekte und Träume zu fördern.', 
+                it: '"Voci Digitali" è nata dalla convinzione che la tecnologia debba essere uno strumento di equità per tutti. Siamo un\'organizzazione senza scopo di lucro dedicata a eliminare le barriere digitali, mettendo in contatto persone di comunità vulnerabili con volontari esperti di IA per potenziare i loro progetti e sogni.', 
+                zh: '“数字之声”诞生于一个信念，即技术应成为促进所有人公平的工具。我们是一个致力于消除数字障碍的非营利组织，将弱势社区的人们与人工智能专家志愿者联系起来，以推动他们的项目和梦想。', 
+                ja: '「デジタルボイス」は、テクノロジーがすべての人のための公平性のツールであるべきだという信念から生まれました。私たちは、脆弱なコミュニティの人々を専門のAIボランティアと結びつけ、彼らのプロジェクトと夢を後押しすることで、デジタル障壁をなくすことに専念する非営利団体です。' 
+            },
+            'about-mission-title': { es: 'Misión', en: 'Mission', tr: 'Misyon', de: 'Mission', it: 'Missione', zh: '使命', ja: '使命' },
+            'about-mission-p': { 
+                es: 'Empoderar a personas emprendedoras, especialmente aquellas con acceso limitado a oportunidades, a través del conocimiento práctico en Inteligencia Artificial. Conectamos su potencial con una rede de voluntarios expertos que donan su tiempo y talento para democratizar la tecnología.', 
+                en: 'To empower entrepreneurs, especially those with limited access to opportunities, through practical knowledge in Artificial Intelligence. We connect their potential with a network of expert volunteers who donate their time and talent to democratize technology.', 
+                tr: 'Özellikle fırsatlara sınırlı erişimi olan girişimcileri, Yapay Zeka konusundaki pratik bilgilerle güçlendirmek. Potansiyellerini, teknolojiyi demokratikleştirmek için zamanlarını ve yeteneklerini bağışlayan uzman gönüllüler ağıyla buluşturuyoruz.', 
+                de: 'Unternehmer zu befähigen, insbesondere solche mit begrenztem Zugang zu Möglichkeiten, durch praktisches Wissen in Künstlicher Intelligenz. Wir verbinden ihr Potenzial mit einem Netzwerk von ehrenamtlichen Experten, die ihre Zeit und ihr Talent spenden, um Technologie zu demokratisieren.', 
+                it: 'Potenziare gli imprenditori, specialmente quelli con accesso limitato alle opportunità, attraverso la conoscenza pratica dell\'Intelligenza Artificiale. Colleghiamo il loro potenziale con una rete di volontari esperti che donano il loro tempo e talento per democratizzare la tecnologia.', 
+                zh: '通过人工智能的实践知识，为企业家赋能，特别是那些机会有限的人。我们将他们的潜力与一个由专家志愿者组成的网络联系起来，这些志愿者贡献出自己的时间和才华，以实现技术的民主化。', 
+                ja: '特に機会へのアクセスが限られている起業家を、人工知能に関する実践的な知識を通じてエンパワーメントすること。私たちは、テクノロジーを民主化するために時間と才能を寄付する専門ボランティアのネットワークと彼らの可能性を結びつけます。' 
+            },
+            'about-vision-title': { es: 'Visión', en: 'Vision', tr: 'Vizyon', de: 'Vision', it: 'Visione', zh: '愿景', ja: 'ビジョン' },
+            'about-vision-p': { 
+                es: 'Ser la comunidad líder de voluntariado tecnológico en Latinoamérica, creando un ecosistema de apoyo, innovación y crecimiento donde cualquier persona, sin importar su condición, pueda prosperar y liderar en la era digital.', 
+                en: 'To be the leading tech volunteering community in Latin America, creating an ecosystem of support, innovation, and growth where anyone, regardless of their condition, can thrive and lead in the digital age.', 
+                tr: 'Latin Amerika\'nın önde gelen teknoloji gönüllülüğü topluluğu olmak, koşulları ne olursa olsun herkesin dijital çağda gelişip liderlik edebileceği bir destek, yenilik ve büyüme ekosistemi yaratmak.', 
+                de: 'Die führende Tech-Ehrenamts-Community in Lateinamerika zu sein und ein Ökosystem der Unterstützung, Innovation und des Wachstums zu schaffen, in dem jeder, unabhängig von seiner Situation, in der digitalen Ära erfolgreich sein und führen kann.', 
+                it: 'Essere la principale comunità di volontariato tecnologico in America Latina, creando un ecosistema di supporto, innovazione e crescita in cui chiunque, indipendentemente dalla propria condizione, possa prosperare e guidare nell\'era digitale.', 
+                zh: '成为拉丁美洲领先的技术志愿服务社区，创建一个支持、创新和成长的生态系统，让任何人在任何情况下都能在数字时代茁壮成长并发挥领导作用。', 
+                ja: 'ラテンアメリカをリードするテクノロジーボランティアコミュニティとなり、状況に関係なく誰もがデジタル時代に成功し、リードできる支援、イノベーション、成長のエコシステムを創造すること。' 
+            },
+            'founder-name': { es: 'Martha Janely Zermeño Gutiérrez', en: 'Martha Janely Zermeño Gutiérrez', tr: 'Martha Janely Zermeño Gutiérrez', de: 'Martha Janely Zermeño Gutiérrez', it: 'Martha Janely Zermeño Gutiérrez', zh: '玛莎·珍妮莉·泽梅尼奥·古铁雷斯', ja: 'マーサ・ジャネリー・ゼルメーニョ・グティエレス' },
+            'founder-title': { es: 'Fundadora de Voces digitales', en: 'Founder of Digital Voices', tr: 'Dijital Sesler Kurucusu', de: 'Gründerin von Digitale Stimmen', it: 'Fondatrice di Voci Digitali', zh: '数字之声创始人', ja: 'デジタルボイス創設者' },
+            'founder-quote': { 
+                es: '"Creemos en una IA que escucha, enseña y conecta. Una IA que multiplica oportunidades y despierta nuevas posibilidades en cada persona, sin importar su origen o condición. Nuestra misión es levar esa visión a la realidad, construyendo puentes de conocimiento para que cualquier persona, en cualquier lugar, pueda utilizar la tecnología como una herramienta para crecer, innovar y construir un futuro mejor para sí misma y su comunidad."', 
+                en: '"We believe in an AI that listens, teaches, and connects. An AI that multiplies opportunities and awakens new possibilities in every person, regardless of their origin or condition. Our mission is to bring that vision to reality, building bridges of knowledge so that anyone, anywhere, can use technology as a tool to grow, innovate, and build a better future for themselves and their community."', 
+                tr: '"Dinleyen, öğreten ve bağlayan bir yapay zekaya inanıyoruz. Kökeni veya durumu ne olursa olsun her insanda fırsatları çoğaltan ve yeni olasılıklar uyandıran bir yapay zeka. Misyonumuz, bu vizyonu gerçeğe dönüştürmek, herkesin, her yerde, teknolojiyi büyümek, yenilik yapmak ve kendileri ve toplulukları için daha iyi bir gelecek inşa etmek için bir araç olarak kullanabilmesi için bilgi köprüleri kurmaktır."', 
+                de: '"Wir glauben an eine KI, die zuhört, lehrt und verbindet. Eine KI, die Chancen vervielfacht und in jeder Person neue Möglichkeiten weckt, unabhängig von Herkunft oder Zustand. Unsere Mission ist es, diese Vision Wirklichkeit werden zu lassen, indem wir Wissensbrücken bauen, damit jeder, überall, Technologie als Werkzeug nutzen kann, um zu wachsen, zu innovieren und eine bessere Zukunft für sich und seine Gemeinschaft zu schaffen."', 
+                it: '"Crediamo in un\'IA che ascolta, insegna e connette. Un\'IA che moltiplica le opportunità e risveglia nuove possibilità in ogni persona, indipendentemente dalla sua origine o condizione. La nostra missione è trasformare questa visione in realtà, costruyendo ponti di conoscenza affinché chiunque, ovunque, possa usare la tecnologia come strumento per crescere, innovare e costruire un futuro migliore per sé e per la propria comunità."', 
+                zh: '“我们相信一种能够倾听、教导和连接的人工智能。一种能够为每个人增加机会、唤醒新可能性的人工智能，无论其出身或条件如何。我们的使命是实现这一愿景，搭建知识的桥梁，让任何人在任何地方都可以利用技术作为工具来成长、创新，并为自己和社区建设一个更美好的未来。”', 
+                ja: '「私たちは、耳を傾け、教え、つなぐAIを信じています。出身や状況に関係なく、すべての人に機会を増やし、新しい可能性を目覚めさせるAIです。私たちの使命は、そのビジョンを現実にすることであり、誰もが、どこにいても、テクノロジーを成長し、革新し、自分自身とコミュニティのためにより良い未来を築くためのツールとして使えるように、知識の架橋を築くことです。」' 
+            },
+            'programs-section-title': { es: 'Nuestros Programas y Talleres', en: 'Our Programs & Workshops', tr: 'Programlarımız ve Atölyelerimiz', de: 'Unsere Programme & Workshops', it: 'I nostri programmi e workshop', zh: '我们的项目和工作坊', ja: '私たちのプログラムとワークショップ' },
+            'programs-section-intro': { es: 'Ofrecemos oportunidades tanto para voluntarios que desean compartir su conocimiento, como para personas que buscan aprender y crecer con la tecnología.', en: 'We offer opportunities for both volunteers who want to share their knowledge and for people looking to learn and grow with technology.', tr: 'Hem bilgilerini paylaşmak isteyen gönüllüler hem de teknolojiyle öğrenmek ve büyümek isteyen insanlar için fırsatlar sunuyoruz.', de: 'Wir bieten sowohl Möglichkeiten für Freiwillige, die ihr Wissen teilen möchten, als auch für Menschen, die mit Technologie lernen und wachsen möchten.', it: 'Offriamo opportunità sia per i volontari che vogliono condividere le loro conoscenze, sia per le persone che cercano di imparare e crescere con la tecnologia.', zh: '我们为希望分享知识的志愿者和希望通过技术学习和成长的人们提供机会。', ja: '私たちは、知識を共有したいボランティアと、テクノロジーで学び成長したい人々の両方に機会を提供します。' },
+            'programs-volunteer-title': { es: 'Programas de Voluntariado', en: 'Volunteer Programs', tr: 'Gönüllülük Programları', de: 'Freiwilligenprogramme', it: 'Programmi di volontariato', zh: '志愿者项目', ja: 'ボランティアプログラム' },
+            'programs-volunteer-p': { es: 'Como voluntario, tu conocimiento es clave. Elige el programa que mejor se adapte a tu experiencia y ayuda a una persona a crecer.', en: 'As a volunteer, your knowledge is key. Choose the program that best fits your experience and help a person grow.', tr: 'Bir gönüllü olarak bilginiz çok önemlidir. Deneyiminize en uygun programı seçin ve bir kişinin büyümesine yardımcı olun.', de: 'Als Freiwilliger ist Ihr Wissen entscheidend. Wählen Sie das Programm, das am besten zu Ihrer Erfahrung passt, und helfen Sie einer Person zu wachsen.', it: 'Come volontario, la tua conoscenza è fondamentale. Scegli il programma più adatto alla tua esperienza e aiuta una persona a crescere.', zh: '作为一名志愿者，您的知识是关键。选择最适合您经验的项目，帮助一个人成长。', ja: 'ボランティアとして、あなたの知識は重要です。あなたの経験に最も合ったプログラムを選び、人の成長を支援してください。' },
+            'workshops-community-title': { es: 'Talleres para la Comunidad', en: 'Community Workshops', tr: 'Topluluk Atölyeleri', de: 'Community-Workshops', it: 'Workshop per la comunità', zh: '社区工作坊', ja: 'コミュニティワークショップ' },
+            'workshops-community-p': { es: 'Diseñados para todos los niveles, especialmente para quienes inician su camino en el mundo digital. ¡No se requiere experiencia previa!', en: 'Designed for all levels, especially for those starting their journey in the digital world. No prior experience required!', tr: 'Her seviye için, özellikle dijital dünyada yolculuğuna başlayanlar için tasarlandı. Önceden deneyim gerekmez!', de: 'Für alle Niveaus konzipiert, insbesondere für diejenigen, die ihre Reise in die digitale Welt beginnen. Keine Vorkenntnisse erforderlich!', it: 'Progettato for tutti i livelli, specialmente for coloro che iniziano il loro viaggio nel mondo digitale. Nessuna experiencia precedente richiesta!', zh: '专为所有水平的人设计，特别是那些刚开始数字世界之旅的人。无需任何经验！', ja: 'すべてのレベル向けに設計されており、特にデジタルワールドでの旅を始める方向けです。事前の経験は必要ありません！' },
+            'program-1-title': { es: '1. IA para Estrategia de Negocios', en: '1. AI for Business Strategy', tr: '1. İş Stratejisi için YZ', de: '1. KI für Geschäftsstrategie', it: '1. IA per la strategia aziendale', zh: '1. 商业战略人工智能', ja: '1. ビジネス戦略のためのAI' },
+            'program-1-p': { es: 'Ayuda a definir cómo y dónde usar la IA para que un negocio crezca y sea más competitivo.', en: 'Help define how and where to use AI for a business to grow and be more competitive.', tr: 'Bir işletmenin büyümesi ve daha rekabetçi olması için YZ\'nin nasıl ve nerede kullanılacağını tanımlamaya yardımcı olun.', de: 'Helfen Sie zu definieren, wie und wo KI eingesetzt werden kann, damit ein Unternehmen wächst und wettbewerbsfähiger wird.', it: 'Aiuta a definire come e dove usare l\'IA affinché un\'azienda cresca e diventi più competitiva.', zh: '帮助定义如何以及在何处使用人工智能，以促进业务增长和提高竞争力。', ja: 'ビジネスが成長し、より競争力を持つために、AIをどのように、どこで使用するかを定義するのを支援します。' },
+            'program-2-title': { es: '2. Automatización Inteligente', en: '2. Intelligent Automation', tr: '2. Akıllı Otomasyon', de: '2. Intelligente Automatisierung', it: '2. Automazione intelligente', zh: '2. 智能自动化', ja: '2. インテリジェントオートメーション' },
+            'program-2-p': { es: 'Enseña a usar herramientas de IA para automatizar tareas repetitivas y ahorrar tiempo valioso.', en: 'Teach how to use AI tools to automate repetitive tasks and save valuable time.', tr: 'Tekrarlayan görevleri otomatikleştirmek ve değerli zaman kazanmak için YZ araçlarının nasıl kullanılacağını öğretin.', de: 'Lehren Sie, wie man KI-Tools verwendet, um sich wiederholende Aufgaben zu automatisieren und wertvolle Zeit zu sparen.', it: 'Insegna come usare gli strumenti di IA per automatizzare compiti ripetitivi e risparmiare tempo prezioso.', zh: '教授如何使用人工智能工具自动化重复性任务，节省宝贵时间。', ja: '反復的なタスクを自動化し、貴重な時間を節約するためにAIツールを使用する方法を教えます。' },
+            'program-3-title': { es: '3. Contenido y Marca con IA', en: '3. Content & Branding with AI', tr: '3. YZ ile İçerik ve Markalaşma', de: '3. Inhalt & Branding mit KI', it: '3. Contenuti e branding con IA', zh: '3. 人工智能内容与品牌', ja: '3. AIによるコンテンツとブランディング' },
+            'program-3-p': { es: 'Asesora sobre cómo crear textos, imágenes y videos para redes sociales y marketing usando IA.', en: 'Advise on how to create texts, images, and videos for social media and marketing using AI.', tr: 'Sosyal medya ve pazarlama için YZ kullanarak metin, resim ve video oluşturma konusunda danışmanlık yapın.', de: 'Beraten Sie, wie man mit KI Texte, Bilder und Videos für soziale Medien und Marketing erstellt.', it: 'Fornisci consulenza su come creare testi, immagini e video per i social media e il marketing utilizzando l\'IA.', zh: '就如何使用人工智能为社交媒体和营销创建文本、图像和视频提供建议。', ja: 'AIを使用してソーシャルメディアやマーケティング用のテキスト、画像、動画を作成する方法についてアドバイスします。' },
+            'program-4-title': { es: '4. Análisis de Datos Simplificado', en: '4. Simplified Data Analysis', tr: '4. Basitleştirilmiş Veri Analizi', de: '4. Vereinfachte Datenanalyse', it: '4. Analisi dei dati semplificata', zh: '4. 简化数据分析', ja: '4. 簡素化されたデータ分析' },
+            'program-4-p': { es: 'Capacita en el uso de IA para entender datos de ventas y clientes, y tomar mejores decisiones.', en: 'Train in the use of AI to understand sales and customer data, and make better decisions.', tr: 'Satış ve müşteri verilerini anlamak ve daha iyi kararlar almak için YZ kullanımı konusunda eğitim verin.', de: 'Schulen Sie den Einsatz von KI, um Verkaufs- und Kundendaten zu verstehen und bessere Entscheidungen zu treffen.', it: 'Forma all\'uso dell\'IA per comprendere i dati di vendita e dei clienti e prendere decisioni migliori.', zh: '培训使用人工智能来理解销售和客户数据，并做出更好的决策。', ja: '販売および顧客データを理解し、より良い意思決定を行うためのAIの使用についてトレーニングします。' },
+             'workshop-1-title': { es: '5. IA para la Vida Diaria', en: '5. AI for Daily Life', tr: '5. Günlük Yaşam için YZ', de: '5. KI für den Alltag', it: '5. IA per la vita quotidiana', zh: '5. 日常生活中的人工智能', ja: '5. 日常生活のためのAI' },
+            'workshop-1-p': { es: 'Aprende a aplicar la IA en tu día a día de forma sencilla y práctica para organizar tu vida y ser más productivo.', en: 'Learn to apply AI in your daily life in a simple and practical way to organize your life and be more productive.', tr: 'Hayatınızı organize etmek ve daha üretken olmak için YZ\'yi günlük yaşamınızda basit ve pratik bir şekilde uygulamayı öğrenin.', de: 'Lernen Sie, KI auf einfache und praktische Weise in Ihrem täglichen Leben anzuwenden, um Ihr Leben zu organisieren und produktiver zu sein.', it: 'Impara ad applicare l\'IA nella tua vita quotidiana in modo semplice e pratico per organizzare la tua vita ed essere più produttivo.', zh: '学习以简单实用的方式将人工智能应用于您的日常生活，以组织您的生活并提高工作效率。', ja: 'あなたの人生を整理し、より生産的になるために、シンプルで実用的な方法で日常生活にAIを適用することを学びましょう。' },
+            'workshop-2-title': { es: '6. Comunicación Digital con Propósito', en: '6. Digital Communication with Purpose', tr: '6. Amaçlı Dijital İletişim', de: '6. Digitale Kommunikation mit Zweck', it: '6. Comunicazione digitale con uno scopo', zh: '6. 有目的的数字通信', ja: '6. 目的のあるデジタルコミュニケーション' },
+            'workshop-2-p': { es: 'Mejora tu voz en redes sociales y aprende a conectar con tu audiencia de manera auténtica y efectiva.', en: 'Improve your voice on social media and learn to connect with your audience authentically and effectively.', tr: 'Sosyal medyadaki sesinizi geliştirin ve hedef kitlenizle özgün ve etkili bir şekilde bağlantı kurmayı öğrenin.', de: 'Verbessern Sie Ihre Stimme in den sozialen Medien und lernen Sie, sich authentisch und effektiv mit Ihrem Publikum zu verbinden.', it: 'Migliora la tua voce sui social media e impara a connetterti con il tuo pubblico in modo autentico ed efficace.', zh: '改善您在社交媒体上的声音，学习如何真实有效地与您的受众建立联系。', ja: 'ソーシャルメディアでのあなたの声を改善し、オーディエンスと本物で効果的につながる方法を学びましょう。' },
+            'workshop-3-title': { es: '7. Creatividad Digital con IA', en: '7. Digital Creativity with AI', tr: '7. YZ ile Dijital Yaratıcılık', de: '7. Digitale Kreativität mit KI', it: '7. Creatività digitale con IA', zh: '7. 人工智能的数字创意', ja: '7. AIによるデジタル創造性' },
+            'workshop-3-p': { es: 'Descubre herramientas de IA para crear arte, contenido, música o dar vida a tus ideas más innovadoras.', en: 'Discover AI tools to create art, content, music, or bring your most innovative ideas to life.', tr: 'Sanat, içerik, müzik oluşturmak veya en yenilikçi fikirlerinizi hayata geçirmek için YZ araçlarını keşfedin.', de: 'Entdecken Sie KI-Tools, um Kunst, Inhalte, Musik zu erstellen oder Ihre innovativsten Ideen zum Leben zu erwecken.', it: 'Scopri gli strumenti di IA per creare arte, contenuti, musica o dare vita alle tue idee più innovative.', zh: '发现人工智能工具来创作艺术、内容、音乐，或将您最具创新性的想法变为现实。', ja: 'アート、コンテンツ、音楽を作成したり、最も革新的なアイデアを実現したりするためのAIツールを発見してください。' },
+            'workshop-4-title': { es: '8. Conectando Generaciones con IA', en: '8. Connecting Generations with AI', tr: '8. Nesilleri YZ ile Birleştirme', de: '8. Generationen mit KI verbinden', it: '8. Connettere le generazioni con l\'IA', zh: '8. 用人工智能连接几代人', ja: '8. AIで世代をつなぐ' },
+            'workshop-4-p': { es: 'Un taller especial para adultos mayores. Aprende a usar la tecnología para conectar con tus seres queridos y el mundo digital.', en: 'A special workshop for seniors. Learn to use technology to connect with your loved ones and the digital world.', tr: 'Yaşlılar için özel bir atölye. Sevdiklerinizle ve dijital dünyayla bağlantı kurmak için teknolojiyi kullanmayı öğrenin.', de: 'Ein spezieller Workshop für Senioren. Lernen Sie, Technologie zu nutzen, um mit Ihren Lieben und der digitalen Welt in Verbindung zu treten.', it: 'Un workshop speciale per anziani. Impara a usare la tecnologia per connetterti con i tuoi cari e il mondo digitale.', zh: '一个为老年人举办的特别工作坊。学习使用技术与您所爱的人和数字世界建立联系。', ja: '高齢者向けの特別ワークショップ。愛する人やデジタルワールドとつながるためにテクノロジーを使うことを学びましょう。' },
+            'innovation-section-title': { es: 'Personas Innovando con Tecnología', en: 'People Innovating with Technology', tr: 'Teknoloji ile Yenilik Yapan İnsanlar', de: 'Menschen, die mit Technologie innovieren', it: 'Persone che innovano con la tecnologia', zh: '科技创新的人们', ja: 'テクノロジーで革新する人々' },
+            'innovation-section-p': { es: 'Visualiza el impacto. Personas como tú están liderando la transformación digital, creando soluciones y construyendo el futuro.', en: 'Visualize the impact. People like you are leading the digital transformation, creating solutions, and building the future.', tr: 'Etkiyi gözünüzde canlandırın. Sizin gibi insanlar dijital dönüşüme öncülük ediyor, çözümler yaratıyor ve geleceği inşa ediyor.', de: 'Visualisieren Sie die Auswirkungen. Menschen wie Sie führen die digitale Transformation an, schaffen Lösungen und gestalten die Zukunft.', it: 'Visualizza l\'impatto. Persone come te stanno guidando la trasformazione digitale, creando soluzioni e costruendo il futuro.', zh: '想象一下这种影响。像您一样的人们正在引领数字化转型，创造解决方案，建设未来。', ja: 'その影響を視覚化してください。あなたのような人々がデジルトランスフォーメーションをリードし、ソリューションを創造し、未来を築いています。' },
+            'join-section-title': { es: 'Conviértete en Agente de Cambio', en: 'Become an Agent of Change', tr: 'Değişim Temsilcisi Olun', de: 'Werde ein Akteur des Wandels', it: 'Diventa un agente di cambiamento', zh: '成为变革的推动者', ja: '変化のエージェントになる' },
+            'join-section-p': { es: 'Tu experiencia es la pieza clave que puede acelerar la carrera de una persona. Únete a nuestra red de voluntarios y genera un impacto medible.', en: 'Your experience is the key piece that can accelerate a person\'s career. Join our network of volunteers and make a measurable impact.', tr: 'Deneyiminiz, bir kişinin kariyerini hızlandırabilecek kilit parçadır. Gönüllü ağımıza katılın ve ölçülebilir bir etki yaratın.', de: 'Ihre Erfahrung ist das Schlüsselelement, das die Karriere einer Person beschleunigen kann. Treten Sie unserem Freiwilligen-Netzwerk bei und bewirken Sie einen messbaren Einfluss.', it: 'La tua esperienza è il pezzo chiave che può accelerare la carriera di una persona. Unisciti alla nostra rete di volontari e genera un impatto misurabile.', zh: '您的经验是加速一个人职业生涯的关键。加入我们的志愿者网络，产生可衡量的影响。', ja: 'あなたの経験は、人のキャリアを加速させる鍵となります。私たちのボランティアネットワークに参加し、測定可能なインパクトを生み出してください。' },
+            'form-name': { es: 'Nombre Completo', en: 'Full Name', tr: 'Tam Adı', de: 'Vollständiger Name', it: 'Nome e cognome', zh: '全名', ja: 'フルネーム' },
+            'form-email': { es: 'Email', en: 'Email', tr: 'E-posta', de: 'Email', it: 'Email', zh: '电子邮件', ja: 'Eメール' },
+            'form-whatsapp': { es: 'WhatsApp (con código de país)', en: 'WhatsApp (with country code)', tr: 'WhatsApp (ülke kodu ile)', de: 'WhatsApp (mit Ländervorwahl)', it: 'WhatsApp (con prefisso internazionale)', zh: 'WhatsApp (附国家代码)', ja: 'WhatsApp (国コード付き)' },
+            'form-expertise': { es: 'Área de Expertise', en: 'Area of Expertise', tr: 'Uzmanlık Alanı', de: 'Fachgebiet', it: 'Area di competenza', zh: '专业领域', ja: '専門分野' },
+            'form-select-area': { es: 'Selecciona tu área', en: 'Select your area', tr: 'Alanı seçin', de: 'Wähle deinen Bereich', it: 'Seleziona la tua area', zh: '选择您的领域', ja: 'あなたの分野を選択してください' },
+            'form-option-1': { es: 'IA para Estrategia de Negocios', en: 'AI for Business Strategy', tr: 'İş Stratejisi için YZ', de: 'KI für Geschäftsstrategie', it: 'IA per la strategia aziendale', zh: '商业战略人工智能', ja: 'ビジネス戦略のためのAI' },
+            'form-option-2': { es: 'Automatización Inteligente', en: 'Intelligent Automation', tr: 'Akıllı Otomasyon', de: 'Intelligente Automatisierung', it: 'Automazione intelligente', zh: '智能自动化', ja: 'インテリジェントオートメーション' },
+            'form-option-3': { es: 'Contenido Generativo y Marca', en: 'Generative Content & Branding', tr: 'Üretken İçerik ve Markalaşma', de: 'Generativer Inhalt & Branding', it: 'Contenuti generativi e branding', zh: '生成式内容与品牌', ja: '生成コンテンツとブランディング' },
+            'form-option-4': { es: 'Análisis de Datos', en: 'Data Analysis', tr: 'Veri Analizi', de: 'Datenanalyse', it: 'Analisi dei dati', zh: '数据分析', ja: 'データ分析' },
+            'form-option-5': { es: 'Otra', en: 'Other', tr: 'Diğer', de: 'Andere', it: 'Altro', zh: '其他', ja: 'その他' },
+            'form-motivation': { es: 'Motivación', en: 'Motivation', tr: 'Motivasyon', de: 'Motivation', it: 'Motivazione', zh: '动机', ja: '動機' },
+            'form-motivation-placeholder': { es: '¿Qué te inspira a unirte a Voces digitales?', en: 'What inspires you to join Digital Voices?', tr: 'Dijital Sesler\'e katılmak için size ne ilham veriyor?', de: 'Was inspiriert dich, bei Digitale Stimmen mitzumachen?', it: 'Cosa ti ispira a unirti a Voci Digitali?', zh: '是什么激励您加入数字之声？', ja: 'デジタルボイスに参加する動機は何ですか？' },
+            'form-submit': { es: 'Enviar Solicitud', en: 'Send Application', tr: 'Başvuruyu Gönder', de: 'Bewerbung senden', it: 'Invia candidatura', zh: '发送申请', ja: '申請書を送信' },
+            'video-section-title': { es: 'Nuestro Impacto en Acción', en: 'Our Impact in Action', tr: 'Eylem Halindeki Etkimiz', de: 'Unsere Wirkung in Aktion', it: 'Il nostro impatto in azione', zh: '我们的影响力在行动', ja: '私たちのインパクト・イン・アクション' },
+            'video-section-p': { es: 'Mira cómo nuestros voluntarios colaboran para transformar ideas en realidades digitales.', en: 'See how our volunteers collaborate to turn ideas into digital realities.', tr: 'Gönüllülerimizin fikirleri dijital gerçekliklere dönüştürmek için nasıl işbirliği yaptığını görün.', de: 'Sehen Sie, wie unsere Freiwilligen zusammenarbeiten, um Ideen in digitale Realitäten umzusetzen.', it: 'Guarda come i nostri volontari collaborano per trasformare le idee in realtà digitali.', zh: '看看我们的志愿者如何合作将想法变为数字现实。', ja: '私たちのボランティアがアイデアをデジタルの現実に変えるためにどのように協力しているかをご覧ください。' },
+            'video-fallback': { es: 'Tu navegador no soporta el elemento de video.', en: 'Your browser does not support the video element.', tr: 'Tarayıcınız video öğesini desteklemiyor.', de: 'Ihr Browser unterstützt das Videoelement nicht.', it: 'Il tuo browser non supporta l\'elemento video.', zh: '您的浏览器不支持视频元素。', ja: 'お使いのブラウザはビデオ要素をサポートしていません。' },
+            'footer-title': { es: 'Voces digitales', en: 'Digital Voices', tr: 'Dijital Sesler', de: 'Digitale Stimmen', it: 'Voci Digitali', zh: '数字之声', ja: 'デジタルボイス' },
+            'footer-subtitle': { es: 'Conectando talento, transformando futuros.', en: 'Connecting talent, transforming futures.', tr: 'Yetenekleri birleştiriyor, gelecekleri dönüştürüyoruz.', de: 'Talente verbinden, Zukunft gestalten.', it: 'Connettere talenti, trasformare futuri.', zh: '连接人才，改变未来。', ja: '才能をつなぎ、未来を変える。' },
+            'footer-copyright': { es: '© 2024 Voces digitales. Todos los derechos reservados.', en: '© 2024 Digital Voices. All rights reserved.', tr: '© 2024 Dijital Sesler. Tüm hakları saklıdır.', de: '© 2024 Digitale Stimmen. Alle Rechte vorbehalten.', it: '© 2024 Voci Digitali. Tutti i diritti riservati.', zh: '© 2024 数字之声。版权所有。', ja: '© 2024 デジタルボイス。全著作権所有。' },
+            'chatbot-title': { es: 'Asistente Sofía', en: 'Assistant Sofia', tr: 'Asistan Sofya', de: 'Assistentin Sofia', it: 'Assistente Sofia', zh: '索菲亚助理', ja: 'アシスタントソフィア' },
+            'chatbot-greeting': { es: 'Hola, soy Sofía. ¿Cómo puedo ayudarte hoy?', en: 'Hi, I\'m Sofia. How can I help you today?', tr: 'Merhaba, ben Sofya. Bugün sana nasıl yardımcı olabilirim?', de: 'Hallo, ich bin Sofia. Wie kann ich dir heute helfen?', it: 'Ciao, sono Sofia. Come posso aiutarti oggi?', zh: '你好，我是索菲亚。今天我能帮你什么吗？', ja: 'こんにちは、ソフィアです。今日はどうなさいましたか？' },
+            'chatbot-placeholder': { es: 'Escribe tu mensaje...', en: 'Type your message...', tr: 'Mesajını yaz...', de: 'Schreibe deine Nachricht...', it: 'Scrivi il tuo messaggio...', zh: '输入您的消息...', ja: 'メッセージを入力...' },
+        };
+        
+        const currentLangText = document.getElementById('current-lang-text');
+        const langDropdownToggle = document.getElementById('lang-dropdown-toggle');
+        const langDropdown = document.getElementById('lang-dropdown');
+        const langOptions = document.querySelectorAll('.lang-option');
+        const langOptionsMobile = document.querySelectorAll('.lang-btn-mobile');
+
+        const setLanguage = (lang) => {
+            // Set language attribute on HTML tag
+            document.documentElement.lang = lang;
+            
+            // Translate all elements with data-lang-key
+            const elements = document.querySelectorAll('[data-lang-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                if (translations[key] && translations[key][lang]) {
+                    if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
+                        if(el.placeholder){
+                           el.placeholder = translations[key][lang];
+                        }
+                    } else {
+                        el.textContent = translations[key][lang];
+                    }
+                }
+            });
+
+            // Update main language text
+            currentLangText.textContent = lang.toUpperCase();
+            
+            // Update active state on mobile buttons
+            langOptionsMobile.forEach(btn => {
+                if (btn.getAttribute('data-lang-mobile') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        };
+        
+        langDropdownToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            langDropdown.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', () => {
+             langDropdown.classList.add('hidden');
+        });
+
+        langOptions.forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.preventDefault();
+                const lang = option.getAttribute('data-lang');
+                setLanguage(lang);
+                langDropdown.classList.add('hidden');
+            });
+        });
+
+        langOptionsMobile.forEach(option => {
+            option.addEventListener('click', () => {
+                const lang = option.getAttribute('data-lang-mobile');
+                setLanguage(lang);
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Initialize with default language
+        setLanguage('es');
+
+    </script>
+</body>
+</html>
